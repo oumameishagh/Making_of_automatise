@@ -1,0 +1,102 @@
+/* Design tokens — couleurs et polices de CHRONOS 2046 (chronos-2046/tailwind.config.js et src/index.css).
+   Les couleurs des thèmes sont dupliquées dans js/ring.js (THEMES) pour les shaders et la goutte : garder les deux en phase. */
+
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/cinzel-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/cinzel-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/inter-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/inter-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/inter-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/jetbrains-mono-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/jetbrains-mono-500.woff2') format('woff2');
+}
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  /* Palette CHRONOS : obsidian #05060a, navy #0a1224, gold #d9a441 / light #f3cf7a / dim #8a6a2c, holo #3fb8ff / light #9fe1ff / dim #1d5f8a */
+  --page: #05060a;
+  --ink: #f3cf7a;
+  --text: #e8e4da;
+  --muted: #9c9686;
+  --dots: #8a6a2c;
+  --accent: #9fe1ff;
+  --alert: #ff5a5f;
+  --hairline: rgba(217, 164, 65, 0.28);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --page: #f3eee3;
+  --ink: #0a1224;
+  --text: #0a1224;
+  --muted: #6b604a;
+  --dots: #cdbf9c;
+  --accent: #1d5f8a;
+  --alert: #c8323a;
+  --hairline: rgba(10, 18, 36, 0.22);
+}
+
+:root {
+  --font-display: 'Cinzel', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --ease-words: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-leave: cubic-bezier(0.4, 0, 1, 1);
+  --ease-title: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-thumb: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* Positions de l'interface (bureau large), ajustées par palier dans main.css */
+  --edge-left: 55px;
+  --edge-right: 56px;
+  --brand-top: 22px;
+  --controls-top: 18.5px;
+  --controls-gap: 36px;
+  --bottom: 33px;
+  --caption-gap: 22px;
+  --thumb-w: 72px;
+  --thumb-h: 54px;
+  --thumb-gap: 12px;
+  --target: 44px;
+}

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self' https:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#05060a">
+  <meta name="description" content="Les Archives de CHRONOS : le making-of en direct de la Nuit de l’Info 2026. Chaque souvenir de la nuit pend comme un tirage à un anneau que l’on fait tourner, incliner et ouvrir.">
+  <title>Archives de la nuit · CHRONOS 2046</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preload" href="fonts/cinzel-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jetbrains-mono-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <canvas id="stage" class="stage" tabindex="0" aria-label="Un anneau de souvenirs. Les flèches gauche et droite le font tourner, haut et bas l’inclinent, Entrée ouvre le souvenir de face."></canvas>
+
+  <div id="numbers" class="numbers" aria-hidden="true"></div>
+
+  <section id="project" class="project" aria-labelledby="project-title" inert>
+    <div class="project__col" id="project-col">
+      <div class="project__head">
+        <p class="line"><span id="project-kicker" data-tone="muted"></span></p>
+        <h2 class="project__title" id="project-title"></h2>
+      </div>
+      <dl class="project__facts" id="project-facts"></dl>
+      <div class="project__note" id="project-note"></div>
+      <div class="line project__react"><span id="project-react"></span></div>
+    </div>
+    <p class="line project__back"><span><button type="button" class="ui-btn" id="project-back" data-tone="ink">Retour aux archives</button></span></p>
+  </section>
+
+  <div id="thumbs" class="thumbs" role="group" aria-label="Souvenirs voisins" inert></div>
+  <div id="reel" class="reel"></div>
+
+  <section id="machine" class="machine" aria-labelledby="machine-title" inert>
+    <div class="machine__head">
+      <p class="line"><span data-tone="muted">Automatisation · 0 intervention humaine</span></p>
+      <h2 class="line machine__title"><span id="machine-title" data-tone="ink">La machine</span></h2>
+      <p class="line machine__lead"><span data-tone="text">Chaque git push déclenche toute la chaîne.</span></p>
+      <p class="line machine__lead"><span data-tone="text">Personne n’écrit ces archives à la main.</span></p>
+    </div>
+    <ol class="machine__steps" id="machine-steps">
+      <li class="machine__step"><span class="line"><span data-tone="muted">01</span></span><span class="line machine__name"><span data-tone="ink">git push</span></span><span class="line machine__desc"><span data-tone="text">Un commit quitte le clavier</span></span></li>
+      <li class="machine__step"><span class="line"><span data-tone="muted">02</span></span><span class="line machine__name"><span data-tone="ink">GitHub Action</span></span><span class="line machine__desc"><span data-tone="text">Le robot se réveille</span></span></li>
+      <li class="machine__step"><span class="line"><span data-tone="muted">03</span></span><span class="line machine__name"><span data-tone="ink">IA (Groq)</span></span><span class="line machine__desc"><span data-tone="text">Elle écrit le souvenir</span></span></li>
+      <li class="machine__step"><span class="line"><span data-tone="muted">04</span></span><span class="line machine__name"><span data-tone="ink">Fragment de mémoire</span></span><span class="line machine__desc"><span data-tone="text">feed.json est mis à jour</span></span></li>
+      <li class="machine__step"><span class="line"><span data-tone="muted">05</span></span><span class="line machine__name"><span data-tone="ink">Page + Telegram</span></span><span class="line machine__desc"><span data-tone="text">Publié ici et sur le canal</span></span></li>
+    </ol>
+    <div class="machine__foot">
+      <dl class="machine__facts">
+        <div class="machine__fact"><dt class="line"><span data-tone="muted">Posts écrits à la main</span></dt><dd class="line machine__value"><span data-tone="ink">0</span></dd></div>
+        <div class="machine__fact"><dt class="line"><span data-tone="muted">Dernière archive</span></dt><dd class="line machine__value"><span data-tone="ink" id="last-archive" class="nocase">--h--</span></dd></div>
+      </dl>
+      <div class="machine__links">
+        <p class="line"><span><a class="ui-btn" href="https://chronos-2046.vercel.app" target="_blank" rel="noopener"><span data-tone="ink">Visiter le musée CHRONOS 2046 ↗</span><span class="sr-only"> (nouvel onglet)</span></a></span></p>
+        <p class="line"><span><button type="button" class="ui-btn" id="machine-back" data-tone="ink">Retour aux archives</button></span></p>
+      </div>
+      <p class="line machine__credit"><span data-tone="muted">CHRONOS 2046 · Nuit de l’Info 2026 · #NuitDeLInfo2026 · Archivé automatiquement</span></p>
+    </div>
+  </section>
+
+  <header class="brand">
+    <h1 class="wordmark"><span data-tone="ink">CHRONOS 2046</span><span class="sr-only"> — Archives de la nuit</span></h1>
+    <p class="brand__sub" aria-hidden="true"><span data-tone="muted">Archives de la nuit</span></p>
+  </header>
+
+  <nav class="controls" aria-label="Commandes">
+    <button type="button" class="ui-btn" id="btn-machine" data-tone="ink" aria-expanded="false" aria-controls="machine">La machine</button>
+    <button type="button" class="ui-btn" id="btn-front" data-tone="ink">Vue de face</button>
+    <button type="button" class="ui-btn" id="btn-theme" data-tone="ink" aria-label="Passer en mode clair">Clair</button>
+    <a class="ui-btn" href="https://t.me/making_of_autom" target="_blank" rel="noopener"><span data-tone="ink">Telegram ↗</span><span class="sr-only"> (nouvel onglet)</span></a>
+  </nav>
+
+  <div class="status" id="status">
+    <p class="status__live"><span class="live-dot" aria-hidden="true"></span><span id="live-text" data-tone="ink">En direct</span><time id="clock" class="status__clock" data-tone="muted">--:--</time></p>
+    <p data-tone="text"><span id="memory-count">—</span> <span id="memory-unit">souvenirs sauvegardés</span></p>
+    <p class="status__kinds" id="kinds" data-tone="muted">—</p>
+    <p class="status__night" id="night-elapsed" data-tone="muted">—</p>
+  </div>
+
+  <p class="caption" id="caption" aria-hidden="true"><span class="caption__count" id="caption-count" data-tone="muted">— / —</span><span class="caption__mask"><span class="caption__title" id="caption-title" data-tone="ink"></span></span></p>
+
+  <div class="night" id="night-bar" role="progressbar" aria-label="Progression de la nuit" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="night__fill" id="night-fill"></div></div>
+
+  <section class="archive-list" id="archive" aria-labelledby="archive-title">
+    <h2 id="archive-title">Liste des souvenirs de la nuit</h2>
+    <p id="fallback" class="archive-list__note" hidden>Ces archives ont besoin de WebGL2 pour l’anneau ; voici la liste complète.</p>
+    <p id="feed-status" role="status"></p>
+    <ol id="archive-items" class="archive-list__items"></ol>
+  </section>
+  <div id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript><p class="noscript">Les Archives de CHRONOS ont besoin de JavaScript pour se synchroniser avec la nuit.</p></noscript>
+</body>
+</html>
